@@ -10,7 +10,7 @@ $(NAME):
 	chmod +x $(NAME)
 
 clean:
-	rm -rf $(OUT) bin obj
+	rm -rf $(OUT) bin-linux obj-linux
 
 fclean: clean
 	rm -f $(NAME)
