@@ -1,0 +1,13 @@
+﻿[DP] ; Down Punch
+[MP] ; Middle Punch
+[UP] ; Up Punch
+
+[DK] ; Down Kick
+[MK] ; Middle Kick
+[UK] ; Up Kick
+
+[UP], [MP] ; Combo 1
+[DP], [MP] ; Combo 2
+
+[MK], [DK] ; Combo 3
+[UK], [DK] ; Combo 4
