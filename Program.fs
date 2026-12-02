@@ -2,7 +2,7 @@
     sprintf "from %s" whom
 
 [<EntryPoint>]
-let main argv =
+let main (argv) : int =
     if argv.Length = 1 then
         let filePath = argv.[0]
 
