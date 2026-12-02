@@ -1,12 +1,12 @@
 module Listener
 open System
-open System.Text
+// open System.Text
 
-    let mutable input = Unchecked.defaultof<ConsoleKeyInfo>
+    // let mutable input = Unchecked.defaultof<ConsoleKeyInfo>
 
     // Func for listening input
     let listening  () : string =
-        input <- Console.ReadKey true
+        let input = Console.ReadKey true
         let key : string = sprintf "%A" input.Key
         key
 
