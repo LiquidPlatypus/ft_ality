@@ -10,37 +10,30 @@ let main (argv) : int =
             let key_map = Key.mapping_key(alphabet) // map1 keyboard to token
 
             let rec automaton (buffer : string list) : int = 
-                let key_catched = Key.listening()
-                if key_catched = "Escape" || key_catched = "R" then
-                    if key_catched = "R" then
-                        printfn "Input cleared"
-                        automaton(List.empty)
-                    else
-                        0
-                else
-                    let token_catched : string =
-                        match List.tryFind (fun (key, _) -> key = key_catched) key_map with
-                        | Some (_, value) -> value
-                        | None -> ""
-                    if token_catched = "" then
-                        automaton(buffer)
-                    else
-                        let new_buffer : string list = buffer @ [token_catched]
-                        let find_moves : string list = 
-                            let target : string = String.concat ", " new_buffer
-                            let find : string list =
-                                moves
-                                |> List.choose (fun line ->
-                                    match line with
-                                    | [key; move] when key = target -> Some move
-                                    | _ -> None
-                                )
-                            match find with
-                            | [] -> List.empty
-                            | _ -> find
-                        printfn "%A" new_buffer
-                        printfn "%A" find_moves
-                        automaton(new_buffer)
+                let tokenOf key =
+                    key_map
+                    |> List.tryFind (fun (k, _) -> k = key)
+                    |> Option.map snd
+
+                let movesFor tokens =
+                    let target = String.concat ", " tokens
+                    moves |> List.choose (function
+                        | [seq; move] when seq = target -> Some move
+                        | _ -> None)
+
+                match Key.listening() with
+                | "Escape" -> 0
+                | "R" ->
+                    printfn "Input cleared"
+                    automaton(List.empty)
+                | key ->
+                    match tokenOf key with
+                    | None -> automaton(buffer)
+                    | Some token ->
+                        let newBuffer = buffer @ [token]
+                        printfn "%A" newBuffer
+                        printfn "%A" (movesFor newBuffer)
+                        automaton(newBuffer)
 
             printfn "%d" (automaton(List.empty))
         else
