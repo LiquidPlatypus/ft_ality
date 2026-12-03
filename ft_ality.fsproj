@@ -6,7 +6,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-		<Compile Include="Listener.fs"/>
+		<Compile Include="Key.fs"/>
         <Compile Include="Parsing.fs"/>
         <Compile Include="Program.fs"/>
     </ItemGroup>

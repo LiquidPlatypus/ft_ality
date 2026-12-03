@@ -1,7 +1,7 @@
-module Listener
+module Key
 
     // Make a map with key from keyboard for the key in map and tokens for the value in map
-	// [..] to D1 or D2... and Up, Down, Left, Right to W, S, A, D
+    // [..] to D1 or D2... and Up, Down, Left, Right to W, S, A, D
     let mapping_key (tokens : string list) : (string * string) list =
         let rec build_keys (remaining_tokens : string list) (d_codes : string list) : string list =
             match remaining_tokens, d_codes with

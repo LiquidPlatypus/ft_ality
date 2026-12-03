@@ -9,6 +9,4 @@ let retrieveAlphabet (moves: string list list)=
     let tokens = moves |> List.map List.head
     let splitToken = tokens |> List.collect (fun x -> x.Split(',', System.StringSplitOptions.TrimEntries)|> List.ofArray)
     let individualToken = splitToken |> List.distinct
-                                     |> List.map _.TrimStart('[')
-                                     |> List.map _.TrimEnd(']')
     individualToken
