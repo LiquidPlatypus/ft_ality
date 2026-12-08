@@ -1,0 +1,18 @@
+﻿Up ; Jump
+Down ; Crouch
+Left ; Walk Left
+Right ; Walk Right
+
+[DP] ; Down Punch
+[MP] ; Middle Punch
+[UP] ; Up Punch
+
+[DK] ; Down Kick
+[MK] ; Middle Kick
+[UK] ; Up Kick
+
+[UP], [MP] ; Combo 1
+[MK], [DK] ; Combo 2
+
+Down, Right, [DK] ; Low Kick
+Up, Right, [UP] ; Skull Crusher
