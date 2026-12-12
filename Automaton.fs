@@ -27,7 +27,7 @@ module Logic
                 (a', created)
 
         let (built, lastState) = List.fold step (auto, 0) tokens
-        { built with finals = (lastState, name) :: built.finals }        
+        { built with finals = (lastState, name) :: built.finals }
 
     let train (moves : string list list) : Automaton =
         List.fold insertMove empty moves
@@ -57,9 +57,10 @@ module Logic
                 let newState =
                     match nextOf auto state token with
                     | Some next -> next
-                    | None -> 0
-                if newState <> 0 then
-                    printfn "%A" (movesAt auto newState)
-                else
-                    printfn "---"
+                    | None ->
+                        printfn "---"
+                        match nextOf auto 0 token with
+                        | Some next -> next
+                        | None -> 0
+                printfn "%A" (movesAt auto newState)
                 run auto newState key_map
