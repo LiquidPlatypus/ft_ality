@@ -6,8 +6,11 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <PackageReference Include="Silk.NET.SDL" Version="2.23.0" />
+
 		<Compile Include="Key.fs"/>
         <Compile Include="Parsing.fs"/>
+        <Compile Include="Controller/Controller.fs"/>
 		<Compile Include="Automaton.fs"/>
         <Compile Include="Program.fs"/>
     </ItemGroup>
