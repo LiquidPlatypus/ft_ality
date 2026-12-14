@@ -32,7 +32,7 @@ module Logic
     let train (moves : string list list) : Automaton =
         List.fold insertMove empty moves
 
-    let rec run (auto : Automaton) (state : int) (key_map : (string * string) list) : int =
+    let rec run (auto : Automaton) (state : int) (key_map : (string * string) list) (listen : unit -> string) : int =
         let nextOf (auto : Automaton) (state : int) (symbol : string) : int option =
             match List.tryFind (fun (from, sym, _) -> from = state && sym = symbol) auto.transitions with
             | Some (_, _, next) -> Some next
@@ -48,11 +48,11 @@ module Logic
             | Some (_, token) -> Some token
             | None -> None
 
-        match Key.listening() with
+        match listen () with
         | "Escape" -> 0
         | key ->
             match tokenOf key with
-            | None -> run auto state key_map
+            | None -> run auto state key_map listen
             | Some token ->
                 let newState =
                     match nextOf auto state token with
@@ -63,4 +63,4 @@ module Logic
                         | Some next -> next
                         | None -> 0
                 printfn "%A" (movesAt auto newState)
-                run auto newState key_map
+                run auto newState key_map listen
